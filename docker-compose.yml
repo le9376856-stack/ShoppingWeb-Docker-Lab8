@@ -1,0 +1,23 @@
+
+services:
+  shoppingweb:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: shoppingweb_lab8
+
+    ports:
+      - "8080:8080"
+
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      ConnectionStrings__DefaultConnection: ${SHOPPING_DB_CONNECTION}
+
+    networks:
+      - lab8-net
+
+networks:
+  lab8-net:
+    external: true
